@@ -12,6 +12,21 @@ function initialiserDetail() {
 
   const parametres = new URLSearchParams(window.location.search);
   const id = parametres.get("id");
+  const modeClient = parametres.get("profil") === "client";
+  const lienRetour = modeClient ? "client.html#factures" : "factures.html";
+  const texteRetour = modeClient ? "← Mon espace" : "← Factures";
+
+  if (modeClient) {
+    document.body.classList.add("mode-client");
+    const titrePage = document.querySelector(".topbar-title h1");
+    if (titrePage) titrePage.textContent = "Détail de ma facture";
+  }
+  const lienTopbar = document.querySelector(".topbar-right a.btn-light");
+  if (lienTopbar) {
+    lienTopbar.setAttribute("href", lienRetour);
+    lienTopbar.textContent = texteRetour;
+  }
+
   factureDetail = donneesDetail.factures.find(f => f.id === id) || null;
 
   const conteneur = document.getElementById("document-container");
@@ -25,25 +40,40 @@ function initialiserDetail() {
         <div class="empty-icon">${icone("factures", 24)}</div>
         <h2>Facture introuvable</h2>
         <p>Cette facture n'existe pas ou a été supprimée.</p>
-        <a href="factures.html" class="btn btn-primary">Retour aux factures</a>
+        <a href="${lienRetour}" class="btn btn-primary">${modeClient ? "Retour à mes factures" : "Retour aux factures"}</a>
       </div>`;
     return;
   }
 
   document.title = `${factureDetail.numero} - FacturePro`;
   document.getElementById("detail-subtitle").textContent = `${factureDetail.numero} — ${factureDetail.clientNom}`;
-  document.getElementById("btn-modifier").href = `facture-form.html?id=${encodeURIComponent(factureDetail.id)}`;
 
   document.querySelectorAll(".js-imprimer").forEach(bouton => {
     bouton.addEventListener("click", () => window.print());
   });
 
-  document.getElementById("btn-paiement").addEventListener("click", basculerPaiement);
-  document.getElementById("btn-supprimer").addEventListener("click", supprimerFacture);
+  if (modeClient) {
+    document.getElementById("btn-paiement").classList.add("hidden");
+    document.getElementById("btn-modifier").classList.add("hidden");
+    document.getElementById("btn-supprimer").classList.add("hidden");
+    const lienDetail = document.querySelector("#detail-actions .btn-lien");
+    if (lienDetail) {
+      lienDetail.setAttribute("href", lienRetour);
+      lienDetail.textContent = "← Retour à mes factures";
+    }
+    const actions = document.querySelector("#detail-actions .detail-actions");
+    if (actions) {
+      actions.insertAdjacentHTML("afterbegin", '<span class="badge badge-info">Consultation seule</span>');
+    }
+  } else {
+    document.getElementById("btn-modifier").href = `facture-form.html?id=${encodeURIComponent(factureDetail.id)}`;
+    document.getElementById("btn-paiement").addEventListener("click", basculerPaiement);
+    document.getElementById("btn-supprimer").addEventListener("click", supprimerFacture);
+  }
 
   afficherFacture();
 
-  if (parametres.get("enregistree") === "1") {
+  if (!modeClient && parametres.get("enregistree") === "1") {
     afficherToast("Facture enregistrée avec succès.");
   }
   if (parametres.get("imprimer") === "1") {

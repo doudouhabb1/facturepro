@@ -3,204 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FacturePro - Gérez vos factures simplement</title>
-  <meta name="description" content="FacturePro : application simple et complète pour gérer vos clients, vos produits, votre stock et vos factures.">
+  <title>FacturePro - Choisissez votre espace</title>
+  <meta name="description" content="FacturePro : choisissez votre espace. Administration complète ou espace client pour consulter les produits et suivre les factures.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="landing" data-page="accueil">
+<body class="accueil" data-page="accueil">
 
-  <header class="landing-header">
+  <header class="accueil-header">
     <a class="brand" href="index.html">
       <span class="brand-mark">F</span>
       <span class="brand-text"><strong>FacturePro</strong><small>Gestion de facturation</small></span>
     </a>
-
-    <nav class="landing-nav" aria-label="Navigation principale">
-      <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#etapes">Comment ça marche</a>
-      <a href="#demo">Démonstration</a>
-    </nav>
-
-    <a href="dashboard.html" class="btn btn-primary">Ouvrir l'application</a>
+    <span class="accueil-header-note">Application de démonstration — données locales</span>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="hero-badge">Gestion de facturation simple</span>
-        <h1>Gérez vos clients, votre stock et vos factures en toute simplicité.</h1>
-        <p class="hero-text">
-          FacturePro réunit tout ce dont une petite entreprise a besoin :
-          clients, produits, stock, factures, paiements et impression.
-          Une application rapide, claire et facile à utiliser.
-        </p>
-        <div class="hero-actions">
-          <a href="dashboard.html" class="btn btn-primary btn-lg">Entrer dans l'application</a>
-          <a href="factures.html" class="btn btn-light btn-lg">Voir les factures</a>
-        </div>
-        <ul class="hero-points">
-          <li>Aucune installation</li>
-          <li>Fonctionne sur téléphone</li>
-          <li>Données de démonstration incluses</li>
-        </ul>
-      </div>
+  <main class="accueil-main">
+    <div class="choix-head">
+      <span class="section-tag">Bienvenue</span>
+      <h1>Choisissez votre espace</h1>
+      <p>Deux accès distincts : l'administration complète de l'application ou l'espace réservé aux clients.</p>
+    </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="preview-card">
-          <div class="preview-head">
-            <span class="preview-logo">F</span>
-            <div class="preview-title">
-              <strong>Facture</strong>
-              <span>FAC-2026-0042</span>
-            </div>
-            <span class="badge badge-success">Payée</span>
-          </div>
-
-          <div class="preview-client">
-            <span>Facturé à</span>
-            <strong>Atelier Nova</strong>
-            <small>Tunis</small>
-          </div>
-
-          <div class="preview-lines">
-            <div><span>Ordinateur portable ProBook × 2</span><strong>2 500,00 DT</strong></div>
-            <div><span>Écran 27 pouces × 1</span><strong>420,00 DT</strong></div>
-            <div><span>Clavier mécanique × 2</span><strong>190,00 DT</strong></div>
-          </div>
-
-          <div class="preview-foot">
-            <div><span>Sous-total HT</span><strong>3 110,00 DT</strong></div>
-            <div><span>TVA 19 %</span><strong>590,90 DT</strong></div>
-            <div class="preview-total"><span>Total TTC</span><strong>3 700,90 DT</strong></div>
-          </div>
-        </div>
-
-        <div class="preview-float float-a">
-          <span class="preview-float-icon">✓</span>
-          <div><strong>Paiement reçu</strong><span>Facture réglée</span></div>
-        </div>
-        <div class="preview-float float-b">
-          <span class="preview-float-icon">↻</span>
-          <div><strong>Stock mis à jour</strong><span>Automatiquement</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="landing-section" id="fonctionnalites">
-      <div class="section-head">
-        <span class="section-tag">Fonctionnalités</span>
-        <h2>Tout ce qu'il faut pour facturer sereinement</h2>
-        <p>Des outils simples et efficaces, pensés pour les petites entreprises.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <h3>Clients</h3>
-          <p>Ajoutez, modifiez et recherchez vos clients en quelques clics.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          </span>
-          <h3>Produits</h3>
-          <p>Gérez votre catalogue, vos prix et vos références produits.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
-          </span>
-          <h3>Stock</h3>
-          <p>Suivez les entrées, les sorties et les seuils d'alerte.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-          </span>
-          <h3>Factures</h3>
-          <p>Créez des factures professionnelles avec calculs automatiques.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          </span>
-          <h3>Paiements</h3>
-          <p>Suivez les factures payées, impayées et les retards.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
-          </span>
-          <h3>Impression</h3>
-          <p>Imprimez vos factures ou enregistrez-les en PDF.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="landing-section landing-section-alt" id="etapes">
-      <div class="section-head">
-        <span class="section-tag">Comment ça marche</span>
-        <h2>Trois étapes, c'est tout</h2>
-        <p>De la création du client à l'impression de la facture.</p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-number">1</span>
-          <h3>Créez vos clients</h3>
-          <p>Renseignez le nom, le contact et l'adresse de chaque client.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-number">2</span>
-          <h3>Ajoutez vos produits</h3>
-          <p>Définissez les prix, les références et le stock disponible.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-number">3</span>
-          <h3>Établissez vos factures</h3>
-          <p>Sélectionnez le client et les articles : les totaux se calculent seuls.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="landing-cta" id="demo">
-      <div>
-        <span class="section-tag section-tag-light">Prêt à essayer ?</span>
-        <h2>Découvrez FacturePro dès maintenant</h2>
-        <p>Des données de démonstration sont déjà incluses pour tester toutes les fonctionnalités.</p>
-      </div>
-      <div class="landing-cta-actions">
-        <a href="dashboard.html" class="btn btn-white btn-lg">Ouvrir l'application</a>
-        <a href="factures.html" class="btn btn-outline-white btn-lg">Voir les factures</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="landing-footer">
-    <div class="footer-brand">
-      <span class="brand-mark brand-mark-sm">F</span>
-      <div>
-        <strong>FacturePro</strong>
-        <span>Gestion de facturation simple et efficace</span>
+    <div class="session-banner hidden" id="session-admin">
+      <p>Vous êtes connecté en tant qu'administrateur.</p>
+      <div class="session-banner-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Continuer vers le tableau de bord</a>
+        <button type="button" class="btn btn-light btn-sm" id="btn-quitter-session">Se déconnecter</button>
       </div>
     </div>
-    <nav class="footer-links" aria-label="Liens du pied de page">
-      <a href="dashboard.html">Tableau de bord</a>
-      <a href="clients.html">Clients</a>
-      <a href="produits.html">Produits</a>
-      <a href="stock.html">Stock</a>
-      <a href="factures.html">Factures</a>
-    </nav>
-    <p class="footer-copy">Application de démonstration — les données sont enregistrées dans votre navigateur.</p>
+
+    <div class="profils">
+      <article class="profil-card admin">
+        <div class="profil-top">
+          <span class="profil-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h2>Administrateur</h2>
+          <span class="badge badge-warning">Code requis</span>
+        </div>
+        <p>Gérez toute l'activité de l'entreprise : clients, produits, stock, factures et paiements.</p>
+        <ul class="profil-list">
+          <li>Ajouter et modifier les clients et les produits</li>
+          <li>Suivre le stock et les seuils d'alerte</li>
+          <li>Créer, imprimer et encaisser les factures</li>
+        </ul>
+        <div class="profil-foot">
+          <a href="admin-login.html" class="btn btn-primary btn-lg">Accéder à l'administration</a>
+          <span class="profil-note">Un code d'accès est demandé à l'étape suivante.</span>
+        </div>
+      </article>
+
+      <article class="profil-card client">
+        <div class="profil-top">
+          <span class="profil-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <h2>Client</h2>
+          <span class="badge badge-success">Accès libre</span>
+        </div>
+        <p>Consultez les produits disponibles, préparez votre sélection et suivez vos factures.</p>
+        <ul class="profil-list">
+          <li>Parcourir les produits et les prix</li>
+          <li>Choisir les articles et les quantités souhaitées</li>
+          <li>Voir les factures payées et celles à régler</li>
+        </ul>
+        <div class="profil-foot">
+          <a href="client.html" class="btn btn-light btn-lg">Accéder à l'espace client</a>
+          <span class="profil-note">Aucun code n'est nécessaire.</span>
+        </div>
+      </article>
+    </div>
+
+    <ul class="accueil-points">
+      <li><span class="pt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Données locales sécurisées</li>
+      <li><span class="pt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Aucune installation</li>
+      <li><span class="pt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>Compatible téléphone</li>
+      <li><span class="pt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></span>Impression A4</li>
+    </ul>
+  </main>
+
+  <footer class="accueil-footer">
+    <div class="accueil-footer-inner">
+      <span>FacturePro — application de démonstration. Les données restent dans votre navigateur.</span>
+      <span><a href="client.html">Espace client</a> · <a href="admin-login.html">Administration</a></span>
+    </div>
   </footer>
 
+  <script src="js/app.js"></script>
+  <script src="js/accueil.js"></script>
 </body>
 </html>
