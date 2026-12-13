@@ -148,77 +148,12 @@ const ICONES = {
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
   creditCard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
-  refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
-  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',
-  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
-  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
-  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+  refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>'
 };
 
 function icone(nom, taille = 18) {
   const contenu = ICONES[nom] || "";
   return `<svg width="${taille}" height="${taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${contenu}</svg>`;
-}
-
-/* ---------- Profils et session ---------- */
-const ROLE_KEY = "facturepro_role";
-const CLIENT_KEY = "facturepro_client_id";
-const DEMANDES_KEY = "facturepro_demandes_v1";
-const CODE_ADMIN = "1234";
-
-function roleActuel() {
-  try {
-    return sessionStorage.getItem(ROLE_KEY) || "";
-  } catch (erreur) {
-    return "";
-  }
-}
-
-function estAdmin() {
-  return roleActuel() === "admin";
-}
-
-function definirRole(role) {
-  try {
-    sessionStorage.setItem(ROLE_KEY, role);
-  } catch (erreur) {
-    /* sessionStorage indisponible : le site reste utilisable en lecture */
-  }
-}
-
-function deconnecter() {
-  try {
-    sessionStorage.removeItem(ROLE_KEY);
-    sessionStorage.removeItem(CLIENT_KEY);
-  } catch (erreur) {
-    /* rien à nettoyer */
-  }
-  window.location.href = "index.html";
-}
-
-function clientActif() {
-  return localStorage.getItem(CLIENT_KEY) || "";
-}
-
-function definirClientActif(id) {
-  localStorage.setItem(CLIENT_KEY, id);
-}
-
-function lireDemandes() {
-  const brut = localStorage.getItem(DEMANDES_KEY);
-  if (!brut) return [];
-  try {
-    const demandes = JSON.parse(brut);
-    return Array.isArray(demandes) ? demandes : [];
-  } catch (erreur) {
-    return [];
-  }
-}
-
-function enregistrerDemandes(demandes) {
-  localStorage.setItem(DEMANDES_KEY, JSON.stringify(demandes));
 }
 
 /* ---------- Stockage local ---------- */
@@ -413,7 +348,7 @@ function donneesDemo() {
 
 /* ---------- Interface commune ---------- */
 const PAGES_NAV = [
-  { id: "dashboard", fichier: "dashboard.html", titre: "Tableau de bord", icone: "dashboard" },
+  { id: "dashboard", fichier: "index.html", titre: "Tableau de bord", icone: "dashboard" },
   { id: "clients", fichier: "clients.html", titre: "Clients", icone: "clients" },
   { id: "produits", fichier: "produits.html", titre: "Produits", icone: "produits" },
   { id: "stock", fichier: "stock.html", titre: "Stock", icone: "stock" },
@@ -462,11 +397,6 @@ function confirmer(message, titre = "Confirmation", texteOk = "Supprimer") {
 }
 
 function initialiserInterface() {
-  if (document.body.dataset.prive === "admin" && !estAdmin()) {
-    window.location.replace("admin-login.html");
-    return;
-  }
-
   const barreLaterale = document.getElementById("sidebar");
   if (barreLaterale) {
     const page = document.body.dataset.page;
@@ -474,7 +404,7 @@ function initialiserInterface() {
     const nonPayees = donnees.factures.filter(f => f.statut === "non_payee").length;
 
     barreLaterale.innerHTML = `
-      <a class="brand" href="dashboard.html">
+      <a class="brand" href="index.html">
         <span class="brand-mark">F</span>
         <span class="brand-text"><strong>FacturePro</strong><small>Gestion de facturation</small></span>
       </a>
@@ -488,8 +418,6 @@ function initialiserInterface() {
           </a>`).join("")}
       </nav>
       <div class="sidebar-foot">
-        <a class="nav-link" href="index.html">${icone("home", 19)}<span>Accueil</span></a>
-        <button type="button" class="nav-link nav-link-bouton" id="btn-deconnexion">${icone("logout", 19)}<span>Déconnexion</span></button>
         <div class="storage-card">
           <span class="storage-icon">${icone("check", 16)}</span>
           <div><strong>Données locales</strong><span>Enregistrées dans ce navigateur</span></div>
@@ -507,11 +435,6 @@ function initialiserInterface() {
     barreLaterale.querySelectorAll("a").forEach(lien => {
       lien.addEventListener("click", () => document.body.classList.remove("menu-ouvert"));
     });
-
-    const boutonDeconnexion = barreLaterale.querySelector("#btn-deconnexion");
-    if (boutonDeconnexion) {
-      boutonDeconnexion.addEventListener("click", deconnecter);
-    }
 
     const etiquetteDate = document.getElementById("today-label");
     if (etiquetteDate) {

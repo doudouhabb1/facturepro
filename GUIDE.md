@@ -8,11 +8,6 @@ Ce guide explique comment lancer le projet, comment il est organisé, comment fo
 
 **FacturePro** est une application de gestion de factures pour une petite entreprise. Elle permet de gérer les clients, les produits, le stock et les factures.
 
-Elle propose **deux profils distincts** :
-
-- **Administrateur** : accès protégé par un code, gestion complète de l'application.
-- **Client** : accès libre, consultation des produits, sélection avec quantités et suivi des factures.
-
 Technologies utilisées :
 
 - **HTML** : structure des pages.
@@ -29,15 +24,14 @@ Aucune installation, aucun compte et aucune connexion Internet ne sont nécessai
 ### Méthode 1 : double-clic (la plus simple)
 
 1. Ouvrir le dossier `FacturePro`.
-2. Double-cliquer sur `index.html` : la page d'accueil s'ouvre avec le choix du profil.
-3. Choisir **Administrateur** (code `1234`) ou **Client**.
-4. Si nécessaire, choisir **Microsoft Edge** comme navigateur.
+2. Double-cliquer sur `index.html` : le tableau de bord de la plateforme s'ouvre directement.
+3. Si nécessaire, choisir **Microsoft Edge** comme navigateur.
 
 ### Méthode 2 : Visual Studio Code + Microsoft Edge
 
 1. Ouvrir Visual Studio Code.
 2. Menu **Fichier → Ouvrir le dossier** puis choisir le dossier `FacturePro`.
-3. Dans l'explorateur, faire un clic droit sur `index.html` (page d'accueil).
+3. Dans l'explorateur, faire un clic droit sur `index.html` (tableau de bord).
 4. Choisir **Ouvrir avec Live Server** (extension Live Server) ou ouvrir le fichier puis utiliser la commande **Afficher dans le navigateur**.
 
 ### Méthode 3 : Live Server
@@ -67,16 +61,13 @@ Cela permet de voir immédiatement le tableau de bord rempli. Le bouton **« Ré
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page d'accueil : choix entre le profil Administrateur et le profil Client. |
-| `admin-login.html` | Connexion administrateur : saisie du code d'accès et message d'erreur. |
-| `client.html` | Espace client : produits, sélection avec quantités, demandes et factures. |
-| `dashboard.html` | Tableau de bord : statistiques, graphique, dernières factures, alertes de stock. |
+| `index.html` | Tableau de bord : page d'entrée de la plateforme, statistiques, graphique, dernières factures, alertes de stock. |
 | `clients.html` | Liste des clients avec recherche, ajout, modification et suppression. |
 | `produits.html` | Catalogue des produits avec recherche, ajout, modification et suppression. |
 | `stock.html` | Niveaux de stock, mouvements rapides, ajustement exact et historique. |
 | `factures.html` | Liste des factures, filtres (toutes / payées / non payées), recherche, actions. |
 | `facture-form.html` | Formulaire de création et de modification d'une facture. |
-| `facture-detail.html` | Affichage complet d'une facture, paiement, impression et suppression (lecture seule en mode client). |
+| `facture-detail.html` | Affichage complet d'une facture, paiement, impression et suppression. |
 
 ### Styles
 
@@ -102,10 +93,7 @@ Les couleurs principales sont définies une seule fois en haut du fichier CSS :
 
 | Fichier | Rôle |
 |---|---|
-| `js/app.js` | Noyau commun : constantes, données de démonstration, lecture/écriture LocalStorage, session et profils, calculs, formatage, navigation, icônes, notifications, confirmation de suppression. |
-| `js/accueil.js` | Affiche le rappel de session administrateur sur la page d'accueil. |
-| `js/admin-login.js` | Vérifie le code d'accès administrateur (`1234`) et ouvre le tableau de bord. |
-| `js/client.js` | Espace client : produits, recherche, panier, quantités, demandes et factures du client. |
+| `js/app.js` | Noyau commun : constantes, données de démonstration, lecture/écriture LocalStorage, calculs, formatage, navigation, icônes, notifications, confirmation de suppression. |
 | `js/dashboard.js` | Calcule et affiche les statistiques, le graphique des 6 derniers mois, les dernières factures et les alertes de stock. |
 | `js/clients.js` | Ajout, modification, suppression, recherche et affichage des clients. |
 | `js/produits.js` | Ajout, modification, suppression, recherche et affichage des produits. |
@@ -167,16 +155,6 @@ function enregistrerDonnees(donnees) {
 ```
 
 Chaque page commence par `getDonnees()`, modifie l'objet en mémoire, puis appelle `enregistrerDonnees()`.
-
-### Les autres clés utilisées
-
-| Clé | Emplacement | Contenu |
-|---|---|---|
-| `facturepro_data_v1` | LocalStorage | Clients, produits, factures et mouvements de stock. |
-| `facturepro_paniers_v1` | LocalStorage | Sélections en cours dans l'espace client, une par client. |
-| `facturepro_demandes_v1` | LocalStorage | Demandes enregistrées par les clients. |
-| `facturepro_client_id` | LocalStorage | Compte client actuellement sélectionné. |
-| `facturepro_role` | sessionStorage | Session administrateur (effacée à la fermeture de l'onglet ou à la déconnexion). |
 
 ### Voir les données dans Microsoft Edge
 
@@ -323,37 +301,11 @@ Dans la boîte de dialogue d'impression de Microsoft Edge, il est possible de ch
 
 ## 9. Navigation entre les pages
 
-### a) Les deux profils
-
-La page `index.html` propose deux cartes : **Administrateur** et **Client**.
-
-L'accès administrateur passe par `admin-login.html`. Le code est défini dans `js/app.js` :
-
-```js
-const CODE_ADMIN = "1234";
-```
-
-Après validation, la session est enregistrée dans le `sessionStorage` :
-
-```js
-sessionStorage.setItem("facturepro_role", "admin");
-```
-
-Les pages d'administration possèdent l'attribut `data-prive="admin"`. Si la session n'existe pas, `initialiserInterface()` redirige automatiquement vers la page de connexion :
-
-```html
-<body data-page="dashboard" data-prive="admin">
-```
-
-L'espace client (`client.html`) est public. Il sélectionne un compte client, affiche les produits disponibles, permet de composer une sélection avec des quantités, d'enregistrer une demande et de consulter les factures du compte. Les liens vers une facture ajoutent `?profil=client` : la page de détail masque alors les boutons de paiement, de modification et de suppression.
-
-### b) Menu administrateur
-
-Le menu de gauche est construit automatiquement dans `js/app.js` à partir de ce tableau :
+Le menu de gauche est construit automatiquement dans `js/app.js` à partir de ce tableau. `index.html` est le tableau de bord, c'est-à-dire la page d'entrée de la plateforme :
 
 ```js
 const PAGES_NAV = [
-  { id: "dashboard", fichier: "dashboard.html", titre: "Tableau de bord" },
+  { id: "dashboard", fichier: "index.html", titre: "Tableau de bord" },
   { id: "clients",   fichier: "clients.html", titre: "Clients" },
   { id: "produits",  fichier: "produits.html", titre: "Produits" },
   { id: "stock",     fichier: "stock.html", titre: "Stock" },
@@ -367,9 +319,7 @@ Chaque page indique sa rubrique active avec l'attribut `data-page` :
 <body data-page="clients">
 ```
 
-La fonction `initialiserInterface()` génère le menu, met en surbrillance la page active, affiche le nombre de factures non payées et gère le menu mobile. Le bas du menu contient aussi les liens **Accueil** et **Déconnexion**.
-
-L'espace client possède sa propre navigation : en-tête avec bouton **Accueil** et trois onglets (Produits, Ma sélection, Mes factures).
+La fonction `initialiserInterface()` génère le menu, met en surbrillance la page active, affiche le nombre de factures non payées et gère le menu mobile.
 
 ---
 
@@ -389,24 +339,7 @@ L'espace client possède sa propre navigation : en-tête avec bouton **Accueil**
 | `restaurerStockFacture()` | Remet en stock les articles d'une facture supprimée. |
 | `afficherToast()` | Affiche une notification de succès ou d'erreur. |
 | `confirmer()` | Affiche une fenêtre de confirmation avant suppression. |
-| `initialiserInterface()` | Construit le menu, vérifie la session administrateur et branche les éléments communs. |
-| `definirRole()` / `deconnecter()` | Ouvre ou ferme la session administrateur (`sessionStorage`). |
-| `estAdmin()` / `roleActuel()` | Indiquent si la session courante est celle de l'administrateur. |
-| `definirClientActif()` / `clientActif()` | Mémorisent le compte client choisi dans l'espace client. |
-| `lireDemandes()` / `enregistrerDemandes()` | Lisent et sauvegardent les demandes envoyées par les clients. |
-
-### `js/accueil.js` et `js/admin-login.js`
-
-- `accueil.js` affiche un rappel lorsque la session administrateur est déjà ouverte.
-- `admin-login.js` contrôle le code saisi (`1234`), affiche « Code incorrect » sinon, puis ouvre la session et redirige vers le tableau de bord.
-
-### `js/client.js`
-
-- `rendreProduits()` : catalogue avec recherche et filtre par catégorie.
-- `ajouterAuPanier()` / `modifierQuantite()` / `retirerDuPanier()` : gèrent la sélection du client.
-- `totauxPanier()` : calcule le sous-total HT, la TVA et le total TTC de la sélection.
-- `enregistrerDemande()` : sauvegarde la sélection dans `facturepro_demandes_v1`.
-- `rendreFactures()` : statistiques et liste des factures du compte, avec filtres.
+| `initialiserInterface()` | Construit le menu et branche les éléments communs. |
 
 ### `js/clients.js` et `js/produits.js`
 
@@ -493,14 +426,7 @@ Modifier les variables au début de `css/style.css` (`--vert`, `--vert-fonce`, `
 
 Le projet a été testé sur **Microsoft Edge** :
 
-- chargement des 10 pages sans erreur JavaScript ;
-- choix du profil sur la page d'accueil ;
-- code administrateur incorrect : message d'erreur, puis code `1234` : accès au tableau de bord ;
-- accès direct à une page d'administration sans session : redirection vers la connexion ;
-- déconnexion et retour à l'accueil ;
-- espace client : comptes, recherche, filtre par catégorie et 8 produits ;
-- sélection de produits, quantités, calcul HT / TVA / TTC et enregistrement d'une demande ;
-- factures du client : statistiques, filtres payées / à payer et détail en lecture seule ;
+- chargement des 7 pages sans erreur JavaScript ;
 - ajout, recherche, modification et suppression d'un client ;
 - ajout, recherche et modification d'un produit ;
 - stock initial, entrée rapide, ajustement exact et historique ;
@@ -520,21 +446,18 @@ Le projet a été testé sur **Microsoft Edge** :
 
 ## 13. Scénario de démonstration pour l'oral
 
-Voici un parcours simple pour présenter le projet en quelques minutes :
+Voici un parcours simple pour présenter le projet en quelques minutes. On ouvre `index.html` : la plateforme s'affiche directement sur le tableau de bord, sans compte ni mot de passe.
 
-1. **Accueil** : montrer les deux cartes, Administrateur et Client. Cliquer sur **Administrateur**.
-2. **Connexion** : taper d'abord un mauvais code pour montrer le message d'erreur, puis `1234`.
-3. **Tableau de bord** : montrer les cartes de statistiques, le graphique, les alertes de stock.
-4. **Clients** : ajouter un client « Société Démo » puis le rechercher.
-5. **Produits** : ajouter un produit « Service de maintenance », prix 200 DT, stock 5.
-6. **Stock** : montrer l'entrée automatique « Stock initial » dans l'historique.
-7. **Facture** : créer une facture pour « Société Démo » avec 2 unités du produit. Montrer le calcul en direct : 400 DT HT, 76 DT de TVA, 476 DT TTC.
-8. **Enregistrement** : montrer que le stock passe de 5 à 3.
-9. **Détail** : marquer la facture comme payée, puis cliquer sur **Imprimer** et choisir **Microsoft Print to PDF**.
-10. **Retour à l'accueil** puis **Client** : choisir « Société Démo », ajouter des produits, ajuster les quantités et enregistrer une demande.
-11. **Mes factures** : montrer les statistiques, les filtres Payées / À payer et ouvrir le détail en lecture seule.
-12. **LocalStorage** : ouvrir F12 → Application → Local Storage → `facturepro_data_v1` pour prouver que les données sont enregistrées.
-13. **Responsive** : réduire la largeur de la fenêtre pour montrer le menu mobile et les cartes empilées.
+1. **Tableau de bord** : montrer les cartes de statistiques, le graphique, les alertes de stock.
+2. **Clients** : ajouter un client « Société Démo » puis le rechercher.
+3. **Produits** : ajouter un produit « Service de maintenance », prix 200 DT, stock 5.
+4. **Stock** : montrer l'entrée automatique « Stock initial » dans l'historique.
+5. **Facture** : créer une facture pour « Société Démo » avec 2 unités du produit. Montrer le calcul en direct : 400 DT HT, 76 DT de TVA, 476 DT TTC.
+6. **Enregistrement** : montrer que le stock passe de 5 à 3.
+7. **Détail** : marquer la facture comme payée, puis cliquer sur **Imprimer** et choisir **Microsoft Print to PDF**.
+8. **Tableau de bord** : revenir et montrer que le chiffre d'affaires, le nombre de factures payées et le graphique ont changé.
+9. **LocalStorage** : ouvrir F12 → Application → Local Storage → `facturepro_data_v1` pour prouver que les données sont enregistrées.
+10. **Responsive** : réduire la largeur de la fenêtre pour montrer le menu mobile.
 
 ### Phrases utiles pour expliquer
 
