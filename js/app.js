@@ -348,7 +348,7 @@ function donneesDemo() {
 
 /* ---------- Interface commune ---------- */
 const PAGES_NAV = [
-  { id: "dashboard", fichier: "index.html", titre: "Tableau de bord", icone: "dashboard" },
+  { id: "dashboard", fichier: "dashboard.html", titre: "Tableau de bord", icone: "dashboard" },
   { id: "clients", fichier: "clients.html", titre: "Clients", icone: "clients" },
   { id: "produits", fichier: "produits.html", titre: "Produits", icone: "produits" },
   { id: "stock", fichier: "stock.html", titre: "Stock", icone: "stock" },
@@ -404,7 +404,7 @@ function initialiserInterface() {
     const nonPayees = donnees.factures.filter(f => f.statut === "non_payee").length;
 
     barreLaterale.innerHTML = `
-      <a class="brand" href="index.html">
+      <a class="brand" href="dashboard.html">
         <span class="brand-mark">F</span>
         <span class="brand-text"><strong>FacturePro</strong><small>Gestion de facturation</small></span>
       </a>

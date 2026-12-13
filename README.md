@@ -1,19 +1,21 @@
 # FacturePro
 
-Application web de gestion de factures réalisée en **HTML, CSS et JavaScript**, sans framework et sans base de données. Les données sont enregistrées dans le **LocalStorage** du navigateur.
+Application web de gestion de factures réalisée en **HTML, CSS et JavaScript**, sans framework et sans base de données. Les données sont enregistrées dans le **LocalStorage** du navigateur. Elle comprend une **page d'accueil publique** et un **espace de gestion** complet.
 
 ## Lancer le projet
 
 1. Ouvrir le dossier `FacturePro` dans Visual Studio Code.
-2. Ouvrir le fichier `index.html`.
+2. Ouvrir le fichier `index.html` : c'est la page d'accueil publique.
 3. Faire un clic droit puis **Ouvrir avec Microsoft Edge** (ou double-cliquer sur `index.html`).
+4. Cliquer sur **« Ouvrir l'application »** pour accéder au tableau de bord.
 
 Le projet fonctionne directement en double-clic. Il est aussi possible d'utiliser l'extension **Live Server** de VS Code : clic droit sur `index.html` → **Open with Live Server**.
 
-Des données de démonstration sont créées automatiquement au premier lancement : 5 clients, 8 produits et 6 factures.
+Des données de démonstration sont créées automatiquement au premier lancement de l'application : 5 clients, 8 produits et 6 factures.
 
 ## Fonctionnalités
 
+- Page d'accueil publique : présentation de l'application et accès à l'espace de gestion.
 - Tableau de bord : clients, produits, factures, chiffre d'affaires, factures payées / non payées, graphique des 6 derniers mois, alertes de stock.
 - Clients : ajouter, modifier, supprimer, rechercher, afficher.
 - Produits : ajouter, modifier, supprimer, rechercher, afficher.
@@ -28,7 +30,8 @@ Des données de démonstration sont créées automatiquement au premier lancemen
 
 ```
 FacturePro/
-├── index.html              Tableau de bord
+├── index.html              Page d'accueil publique
+├── dashboard.html          Tableau de bord
 ├── clients.html            Page clients
 ├── produits.html           Page produits
 ├── stock.html              Page stock

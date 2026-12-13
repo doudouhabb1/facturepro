@@ -24,14 +24,15 @@ Aucune installation, aucun compte et aucune connexion Internet ne sont nécessai
 ### Méthode 1 : double-clic (la plus simple)
 
 1. Ouvrir le dossier `FacturePro`.
-2. Double-cliquer sur `index.html`.
-3. La page s'ouvre dans le navigateur. Si nécessaire, choisir **Microsoft Edge**.
+2. Double-cliquer sur `index.html` : la page d'accueil publique s'ouvre.
+3. Cliquer sur **« Ouvrir l'application »** pour accéder au tableau de bord.
+4. Si nécessaire, choisir **Microsoft Edge** comme navigateur.
 
 ### Méthode 2 : Visual Studio Code + Microsoft Edge
 
 1. Ouvrir Visual Studio Code.
 2. Menu **Fichier → Ouvrir le dossier** puis choisir le dossier `FacturePro`.
-3. Dans l'explorateur, faire un clic droit sur `index.html`.
+3. Dans l'explorateur, faire un clic droit sur `index.html` (page d'accueil).
 4. Choisir **Ouvrir avec Live Server** (extension Live Server) ou ouvrir le fichier puis utiliser la commande **Afficher dans le navigateur**.
 
 ### Méthode 3 : Live Server
@@ -61,7 +62,8 @@ Cela permet de voir immédiatement le tableau de bord rempli. Le bouton **« Ré
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Tableau de bord : statistiques, graphique, dernières factures, alertes de stock. |
+| `index.html` | Page d'accueil publique : présentation de l'application et bouton d'entrée. |
+| `dashboard.html` | Tableau de bord : statistiques, graphique, dernières factures, alertes de stock. |
 | `clients.html` | Liste des clients avec recherche, ajout, modification et suppression. |
 | `produits.html` | Catalogue des produits avec recherche, ajout, modification et suppression. |
 | `stock.html` | Niveaux de stock, mouvements rapides, ajustement exact et historique. |
@@ -305,7 +307,7 @@ Le menu de gauche est construit automatiquement dans `js/app.js` à partir de ce
 
 ```js
 const PAGES_NAV = [
-  { id: "dashboard", fichier: "index.html", titre: "Tableau de bord" },
+  { id: "dashboard", fichier: "dashboard.html", titre: "Tableau de bord" },
   { id: "clients",   fichier: "clients.html", titre: "Clients" },
   { id: "produits",  fichier: "produits.html", titre: "Produits" },
   { id: "stock",     fichier: "stock.html", titre: "Stock" },
